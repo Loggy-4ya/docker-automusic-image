@@ -1,0 +1,10 @@
+services:
+  music-cron:
+    build: .
+    environment:
+      - PULSE_SERVER=tcp:host.docker.internal:4713
+    extra_hosts:
+    - "host.docker.internal:host-gateway"
+    volumes:
+      - ./history.log:/var/log/history.log
+    restart: unless-stopped
